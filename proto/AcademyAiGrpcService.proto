@@ -26,6 +26,13 @@ message LevelsGrpcModel {
   string Explanation = 3;
 }
 
+// A course lesson the reply points to; only lessons of published courses, titles as they are now.
+message LessonRefGrpcModel {
+  string LessonId = 1;
+  string CourseId = 2;
+  string Title = 3;
+}
+
 message ChartAnalysisGrpcModel {
   string Id = 1;
   string ClientId = 2;
@@ -37,6 +44,7 @@ message ChartAnalysisGrpcModel {
   optional LevelsGrpcModel Levels = 8;
   string Summary = 9;
   int64 CreatedAt = 10;
+  repeated LessonRefGrpcModel LessonRefs = 11;
 }
 
 message DailyUsageGrpcModel {
@@ -124,6 +132,7 @@ message MentorMessageGrpcModel {
   string Text = 3;
   repeated string HelpRefs = 4;  // help topics: cancel_subscription, refund, sign_in, about, charges
   int64 CreatedAt = 5;
+  repeated LessonRefGrpcModel LessonRefs = 6;   // empty for user messages
 }
 
 message SendMentorMessageRequest {
