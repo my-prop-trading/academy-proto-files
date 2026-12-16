@@ -248,6 +248,7 @@ message ProductOfferGrpcModel {
   int64 Amount = 2;             // smallest unit of the product's currency
   string SolidgateProductId = 3;
   bool Active = 4;              // on sale
+  string Web2wavePriceId = 5;   // web2wave price that sells this offer; unique across products, empty when none
 }
 
 message ListProductsResponse {
